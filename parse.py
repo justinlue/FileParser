@@ -42,6 +42,9 @@ def main():
             domain = (row.get("CERT_DOMAIN") or "").strip()
 
             if tls.endswith("1.3") and "X25519" in curve and is_domain(domain):
+                # Strip the leading wildcard, e.g. "*.blegass.com" -> "blegass.com"
+                if domain.startswith("*."):
+                    domain = domain[2:]
                 domains.append(domain)
 
     with open(OUTPUT, "w", encoding="utf-8") as f:
